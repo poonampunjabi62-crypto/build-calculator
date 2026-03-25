@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>3D Calculator</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#e5e5e5;
+font-family:Arial;
+}
+
+/* Shadow */
+
+.container{
+position:relative;
+}
+
+.container::after{
+content:"";
+position:absolute;
+width:330px;
+height:500px;
+background:rgba(0,0,0,0.15);
+top:55px;
+left:55px;
+transform:skewY(-45deg);
+z-index:-1;
+}
+
+/* Calculator */
+
+.calculator{
+background:black;
+padding:30px;
+border-radius:12px;
+box-shadow:0 15px 25px rgba(0,0,0,0.3);
+}
+
+/* Display */
+
+#display{
+background:#bfbfbf;
+height:80px;
+margin-bottom:20px;
+border-radius:6px;
+text-align:right;
+padding:15px;
+font-size:35px;
+color:#333;
+width:320px;
+border:none;
+}
+
+/* Buttons Layout */
+
+.buttons{
+display:grid;
+grid-template-columns:repeat(4,75px);
+gap:15px;
+}
+
+/* 3D Buttons */
+
+button{
+height:65px;
+border:none;
+border-radius:8px;
+background:#555;
+color:white;
+font-size:22px;
+cursor:pointer;
+
+/* 3D effect */
+box-shadow:0 6px #333;
+transition:0.1s;
+}
+
+/* Button Press Effect */
+
+button:active{
+transform:translateY(6px);
+box-shadow:0 0 #333;
+}
+
+/* Colors */
+
+.red{
+background:#ff3b3b;
+box-shadow:0 6px #b30000;
+}
+
+.green{
+background:#00a79d;
+box-shadow:0 6px #006b66;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="calculator">
+
+<input type="text" id="display" disabled>
+
+<div class="buttons">
+
+<button class="red" onclick="clearDisplay()">AC</button>
+<button class="red" onclick="deleteLast()">C</button>
+<button class="red" onclick="append('%')">%</button>
+<button class="green" onclick="append('/')">/</button>
+
+<button onclick="append('7')">7</button>
+<button onclick="append('8')">8</button>
+<button onclick="append('9')">9</button>
+<button class="green" onclick="append('*')">×</button>
+
+<button onclick="append('4')">4</button>
+<button onclick="append('5')">5</button>
+<button onclick="append('6')">6</button>
+<button class="green" onclick="append('-')">-</button>
+
+<button onclick="append('1')">1</button>
+<button onclick="append('2')">2</button>
+<button onclick="append('3')">3</button>
+<button class="green" onclick="append('+')">+</button>
+
+<button onclick="append('.')">.</button>
+<button onclick="append('0')">0</button>
+<button onclick="calculate()">=</button>
+<button class="green" onclick="append('/')">/</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let display = document.getElementById("display");
+
+function append(value){
+display.value += value;
+}
+
+function clearDisplay(){
+display.value = "";
+}
+
+function deleteLast(){
+display.value = display.value.slice(0,-1);
+}
+
+function calculate(){
+try{
+display.value = eval(display.value);
+}
+catch{
+display.value = "Error";
+}
+}
+
+</script>
+
+</body>
+</html>
